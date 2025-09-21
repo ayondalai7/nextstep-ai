@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+
+
+/* Base reset + body style */
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: rgb(243 244 246); /* text-gray-100 */
+  background-color: transparent;
+}
+.bg-gradient-animated::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: url('https://www.transparenttextures.com/patterns/diamond-squares.png'); /* Subtle texture */
+  opacity: 0.15;
+  pointer-events: none;
+  z-index: 1;
+}
+/* Gradient background animation */
+/* Softer gradient with premium dual light color tones */
+.bg-gradient-animated {
+  background: linear-gradient(-45deg, #a6c1ee, #f6a5c0, #fbbd7f, #d1e7dd);
+  background-size: 400% 400%;
+  animation: gradient 15s ease infinite;
+}
+
+
+/* Gradient animation */
+@keyframes gradient {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+/* Voice orb pulsing */
+.voice-orb {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 30px rgba(16, 24, 40, 0.6);
+  color: white;
+  animation: pulse 3s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.7;
+  }
+}
+/* Buttons */
+.btn {
+  @apply inline-flex items-center justify-center rounded-xl px-4 py-2 text-sm font-medium transition;
+}
+.btn-primary {
+  @apply bg-white text-indigo-700 hover:bg-white/90 shadow;
+}
+.btn-ghost {
+  @apply bg-white/10 text-white hover:bg-white/20 border border-white/20;
+}
+
+/* Ensure links don’t appear as default underlined anchors inside hero */
+a { text-decoration: none; }

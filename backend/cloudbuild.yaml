@@ -1,0 +1,19 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/nextstep-ai-backend', '.']
+images:
+  - 'gcr.io/$PROJECT_ID/nextstep-ai-backend'
+
+#gcloud run deploy nextstep-ai-backend \
+# --image gcr.io/$(gcloud config get-value project)/nextstep-ai-backend \
+ # --allow-unauthenticated \
+  #--region us-central1 \
+  #--set-env-vars DOCUMENT_AI_PROJECT_ID=...,\
+#DOCUMENT_AI_LOCATION=us,\
+#DOCUMENT_AI_PROCESSOR_ID=...,\
+#CALENDAR_MODE=service,\
+#CALENDAR_SHARED_ID=...@group.calendar.google.com,\
+#FIREBASE_PROJECT_ID=...,\
+#CORS_ORIGINS=https://yourapp.web.app
+# Attach a service account with Document AI & Calendar scopes if needed:
+# --service-account your-sa@project.iam.gserviceaccount.com
